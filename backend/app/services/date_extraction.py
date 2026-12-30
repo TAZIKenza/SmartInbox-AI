@@ -54,6 +54,15 @@ def find_due_expression(description: str, content: str) -> str | None:
     if best <= 0.5 or scores.count(best) != 1:
         return None
 
+    # A description covering several sentences mixes several actions.
+    covered = 0
+    for part in sentences:
+        words = _keywords(DATE_PATTERN.sub(" ", part))
+        if words and len(words & task_words) / len(words) > 0.5:
+            covered += 1
+    if covered > 1:
+        return None
+
     sentence = sentences[scores.index(best)]
     matches = list(DATE_PATTERN.finditer(sentence))
     if len(matches) != 1:

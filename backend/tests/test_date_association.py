@@ -25,3 +25,8 @@ def test_date_describing_an_event_is_not_a_deadline():
 def test_unrelated_description():
     text = "Envoie le CV vendredi."
     assert find_due_expression("Réserver une salle", text) is None
+
+
+def test_merged_tasks_get_no_date():
+    text = "Envoie le CV vendredi. Prépare la démo dans 3 jours."
+    assert find_due_expression(text, text) is None
