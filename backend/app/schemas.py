@@ -26,6 +26,7 @@ class MessageOut(BaseModel):
 
 class ReplyRequest(BaseModel):
     tone: str = Field(pattern="^(professional|friendly|formal)$")
+    intent: str | None = Field(default=None, pattern="^(accept|decline|clarify)$")
 
 class FeedbackIn(BaseModel):
     analysis_id: str

@@ -319,6 +319,7 @@ function MessageDetail() {
   const [analysis, setAnalysis] = useState(null);
   const [replies, setReplies] = useState([]);
   const [tone, setTone] = useState("professional");
+  const [intent, setIntent] = useState("accept");
   const [loading, setLoading] = useState(true);
   const [busyAnalysis, setBusyAnalysis] = useState(false);
   const [busyReply, setBusyReply] = useState(false);
@@ -425,11 +426,9 @@ function MessageDetail() {
     try {
       await api(`/replies/${id}/generate`, {
         method: "POST",
-        body: JSON.stringify({ tone }),
+        body: JSON.stringify({ tone, intent }),
       });
-      setNotice(
-        "Génération lancée. Le brouillon apparaîtra automatiquement dès qu'il sera prêt."
-      );
+      setNotice("Brouillon cr\u00e9\u00e9. Rien n'est envoy\u00e9.");
       await loadDetail();
     } catch (err) {
       setError(err.message);
@@ -600,6 +599,16 @@ function MessageDetail() {
 
       <h2>Réponse suggérée</h2>
       <div className="panel">
+        <label htmlFor="reply-intent">Votre intention</label>
+        <select
+          id="reply-intent"
+          value={intent}
+          onChange={(event) => setIntent(event.target.value)}
+        >
+          <option value="accept">Accepter</option>
+          <option value="decline">Refuser</option>
+          <option value="clarify">{"Demander une pr\u00e9cision"}</option>
+        </select>{" "}
         <label htmlFor="reply-tone">Ton de la réponse</label>
         <select
           id="reply-tone"

@@ -10,6 +10,7 @@ from app.schemas import Credentials, MessageOut, ReplyRequest, FeedbackIn
 from app.security import hash_password, verify_password, make_token, current_user
 from app.core.config import settings
 from app.services.analysis import run_core, run_enrichment
+from app.services.reply_templates import build_reply
 from app.services.llm import generate
 
 logging.basicConfig(level=settings.log_level)
@@ -219,6 +220,10 @@ def get_analysis(message_id:str, db:Session=Depends(get_db), user=Depends(user_d
 def generate_reply(message_id:str, data:ReplyRequest, background:BackgroundTasks, db:Session=Depends(get_db), user=Depends(user_dep)):
     m=db.scalar(select(Message).where(Message.id==message_id,Message.user_id==user.id))
     if not m: raise HTTPException(404,"Message introuvable")
+    if data.intent:
+        text=build_reply(data.intent,data.tone)
+        r=Reply(message_id=m.id,tone=data.tone,status="draft",generated_text=text); db.add(r); db.commit(); db.refresh(r)
+        return {"reply_id":r.id,"status":"draft"}
     r=Reply(message_id=m.id,tone=data.tone,status="generating"); db.add(r); db.commit(); db.refresh(r)
     background.add_task(_generate_reply_bg,r.id,m.id,data.tone)
     return {"reply_id":r.id,"status":"generating"}
