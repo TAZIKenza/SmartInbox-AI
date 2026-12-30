@@ -10,6 +10,7 @@ from ai.smartinbox_ai.preprocessing import detect_language
 
 from app.core.config import settings
 from app.services.llm import generate, structured_extract
+from app.services.llm import summarize
 from app.models import Analysis, Task
 
 
@@ -78,10 +79,7 @@ async def run_enrichment(analysis_id, message, db):
 
     # 2. Résumé : opération indépendante.
     try:
-        summary = await generate(
-            "Résume ce message en 2 phrases maximum",
-            message.content
-        )
+        summary = await summarize(message.content)
 
         if summary and summary.strip():
             analysis.summary = summary.strip()

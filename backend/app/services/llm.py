@@ -369,3 +369,9 @@ async def structured_extract(
         })
 
     return {"tasks": validated_tasks}
+
+async def summarize(content: str) -> str:
+    """Return short messages as they are: the model tends to invent details."""
+    if len(content.split()) <= 30:
+        return content.strip()
+    return await generate("Résume ce message en 2 phrases maximum", content)
