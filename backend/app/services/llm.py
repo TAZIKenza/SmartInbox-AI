@@ -6,6 +6,7 @@ import httpx
 import dateparser
 
 from app.core.config import settings
+from app.services.date_extraction import find_date_expressions, find_due_expression
 from ai.smartinbox_ai.prompts import prompt
 
 
@@ -347,7 +348,11 @@ async def structured_extract(
 
         kind = kind.strip()[:20] or "task"
 
-        date_expression = item.get("due_date_text")
+        # Dates found in the message take priority over the model output.
+        if find_date_expressions(content):
+            date_expression = find_due_expression(description, content)
+        else:
+            date_expression = item.get("due_date_text")
 
         due_date = parse_due_date(
             date_expression=date_expression,
