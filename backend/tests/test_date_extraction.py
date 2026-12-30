@@ -24,3 +24,7 @@ def test_no_date():
 def test_past_date_is_ignored():
     text = "J'ai envoyé le fichier lundi dernier."
     assert find_date_expressions(text) == []
+
+
+def test_number_stuck_to_unit():
+    assert find_date_expressions("dans 3jours") == ["dans 3jours"]

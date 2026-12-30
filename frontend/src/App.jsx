@@ -569,6 +569,11 @@ function MessageDetail() {
           <div className="panel" key={task.id}>
             <p>{task.description}</p>
             <small>Type : {task.kind || "task"} · Statut : {task.status || "todo"}</small>
+            <p>
+              {task.due_date
+                ? `\u00c9ch\u00e9ance : ${new Date(task.due_date).toLocaleString("fr-FR", { timeZone: "UTC" })}`
+                : "Aucune \u00e9ch\u00e9ance"}
+            </p>
             <div style={{ marginTop: 10 }}>
               {task.status !== "done" && (
                 <button

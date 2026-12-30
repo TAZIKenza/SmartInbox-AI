@@ -12,7 +12,7 @@ DATE_PATTERN = re.compile(
     r"(?:"
     rf"(?:ce\s+)?{WEEKDAY}(?!\s+(?:dernier|passé))(?:\s+prochain)?"
     r"|demain"
-    r"|dans\s+\d+\s+(?:jours?|semaines?|mois)"
+    r"|dans\s+\d+\s*(?:jours?|semaines?|mois)"
     r")"
     r"(?![\w-])"
     rf"{TIME}",
