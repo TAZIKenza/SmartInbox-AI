@@ -240,6 +240,42 @@ function Dashboard() {
   );
 }
 
+function History() {
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    api("/history")
+      .then((data) =>
+        setItems(data.sort((a, b) => b.created_at.localeCompare(a.created_at)))
+      )
+      .catch((err) => setError(err.message));
+  }, []);
+
+  return (
+    <>
+      <h1>Historique</h1>
+      {error && <p className="error">{error}</p>}
+      {!items && !error && <p>Chargement...</p>}
+      {items?.length === 0 && <p>{"Aucune analyse pour le moment."}</p>}
+      {items?.map((item) => (
+        <div className="panel" key={`${item.message_id}-${item.version}`}>
+          <p>
+            <Link to={`/message/${item.message_id}`}>{item.sender}</Link>
+            {" \u00b7 "}
+            {new Date(item.created_at).toLocaleString("fr-FR")}
+          </p>
+          <small>
+            Version {item.version} {"\u00b7"} {item.status} {"\u00b7"}{" "}
+            {item.category || "-"} {"\u00b7 urgence : "}
+            {item.urgency || "-"}
+          </small>
+        </div>
+      ))}
+    </>
+  );
+}
+
 function Inbox() {
   const [messages, setMessages] = useState([]);
   const [page, setPage] = useState(1);
@@ -719,7 +755,7 @@ export default function App() {
           <NavLink to="/inbox">
             Boîte de réception
           </NavLink>
-          <NavLink to="/">
+          <NavLink to="/history">
             Historique
           </NavLink>
         </nav>
@@ -736,6 +772,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/inbox" element={<Inbox />} />
+          <Route path="/history" element={<History />} />
           <Route path="/message/:id" element={<MessageDetail />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
