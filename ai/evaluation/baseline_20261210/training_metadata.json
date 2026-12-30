@@ -1,0 +1,41 @@
+{
+  "model": "ai\\models\\classifier.joblib",
+  "dataset": ".\\simulation\\synthetic_messages.json",
+  "algorithm": "TF-IDF + LinearSVC",
+  "random_seed": 42,
+  "split_strategy": "stratified_group_by_template_group",
+  "train_examples": 1307,
+  "test_examples": 193,
+  "train_base_groups": 105,
+  "test_base_groups": 15,
+  "base_group_overlap": 0,
+  "train_families": 210,
+  "test_families": 30,
+  "family_overlap": 0,
+  "test_distribution": {
+    "fr": {
+      "important_professional": 13,
+      "personal": 13,
+      "promotional": 12,
+      "notification": 13,
+      "spam": 13
+    },
+    "en": {
+      "important_professional": 13,
+      "personal": 13,
+      "promotional": 13,
+      "notification": 12,
+      "spam": 13
+    },
+    "ar": {
+      "important_professional": 13,
+      "personal": 13,
+      "promotional": 13,
+      "notification": 13,
+      "spam": 13
+    }
+  },
+  "evaluation_file": "ai\\evaluation\\holdout_test.json",
+  "data_type": "synthetic",
+  "warning": "Résultats non représentatifs des e-mails réels."
+}

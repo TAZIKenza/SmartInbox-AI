@@ -1,0 +1,38 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+ai/models/*
+!ai/models/.gitkeep
+*.sqlite3
+.coverage
+.DS_Store
+
+# Local backups
+*.backup
+*.backup_*
+*.backup.*
+
+# Logs
+*.log
+logs/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local audit reports
+*_audit.txt
+audit_*.txt
+
+# Old source backups
+*_backup_*.py
+*.before_rebuild

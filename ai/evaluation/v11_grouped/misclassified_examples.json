@@ -1,0 +1,226 @@
+[
+  {
+    "index": 1,
+    "language": "fr",
+    "content": "Objet : Intervention technique programmée\nUne opération de maintenance est prévue sur notre plateforme dimanche entre 2 h et 3 h. Certains services pourraient être temporairement indisponibles.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.654377,
+      "notification": -0.698984,
+      "personal": -0.920714,
+      "promotional": -0.075274,
+      "spam": -0.647031
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 4,
+    "language": "en",
+    "content": "Subject: Scheduled maintenance\nMaintenance is scheduled on our platform on Sunday between 2 AM and 3 AM. Some services may be temporarily unavailable.\n\nI am sharing these details so that there is a clear record of the information exchanged. If anything needs clarification, you can refer back to this message.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.729034,
+      "notification": -0.666871,
+      "personal": -0.496847,
+      "promotional": -0.476365,
+      "spam": -0.627846
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 8,
+    "language": "fr",
+    "content": "Objet : Tentative de livraison\nNotre transporteur a tenté de vous remettre votre colis aujourd'hui sans succès. Une nouvelle tentative sera programmée prochainement.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.629078,
+      "notification": -0.54174,
+      "personal": -0.981945,
+      "promotional": -0.594512,
+      "spam": -0.246429
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  },
+  {
+    "index": 26,
+    "language": "fr",
+    "content": "Objet : Tentative de livraison\nNotre transporteur a tenté de vous remettre votre colis aujourd'hui sans succès. Une nouvelle tentative sera programmée prochainement.\n\nJe vous transmets ces éléments afin de conserver une trace claire des informations échangées. Si un point nécessite une précision, vous pourrez vous référer à ce message.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.646724,
+      "notification": -0.552879,
+      "personal": -0.840405,
+      "promotional": -0.605512,
+      "spam": -0.35292
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  },
+  {
+    "index": 28,
+    "language": "ar",
+    "content": "الموضوع: محاولة التوصيل\nحاول موظف التوصيل تسليم طردكم اليوم دون نجاح. ستتم برمجة محاولة أخرى في وقت لاحق.\n\nأرسل إليكم هذه التفاصيل حتى تكون المعلومات المتبادلة واضحة ومحفوظة. وإذا احتاج أي عنصر إلى توضيح، يمكنكم الرجوع إلى هذه الرسالة.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.71172,
+      "notification": -0.583824,
+      "personal": -0.463245,
+      "promotional": -0.736244,
+      "spam": -0.501678
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  },
+  {
+    "index": 36,
+    "language": "ar",
+    "content": "الموضوع: محاولة التوصيل\nحاول موظف التوصيل تسليم طردكم اليوم دون نجاح. ستتم برمجة محاولة أخرى في وقت لاحق.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.735847,
+      "notification": -0.574893,
+      "personal": -0.407941,
+      "promotional": -0.806,
+      "spam": -0.45944
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  },
+  {
+    "index": 39,
+    "language": "ar",
+    "content": "الموضوع: صيانة تقنية مبرمجة\nستتم صيانة منصتنا يوم الأحد بين الساعة الثانية والثالثة صباحا. قد تكون بعض الخدمات غير متاحة مؤقتا.",
+    "true_category": "notification",
+    "predicted_category": "important_professional",
+    "decision_scores": {
+      "important_professional": -0.306796,
+      "notification": -0.720077,
+      "personal": -0.795409,
+      "promotional": -0.570158,
+      "spam": -0.590004
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 47,
+    "language": "en",
+    "content": "Subject: Delivery attempt\nOur carrier attempted to deliver your parcel today but was unsuccessful. Another attempt will be scheduled shortly.\n\nI am sharing these details so that there is a clear record of the information exchanged. If anything needs clarification, you can refer back to this message.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.746163,
+      "notification": -0.53282,
+      "personal": -0.697647,
+      "promotional": -0.572246,
+      "spam": -0.451394
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  },
+  {
+    "index": 58,
+    "language": "fr",
+    "content": "Objet : Travail à remettre\nBonjour, pour le prochain cours, vous devez déposer votre analyse comparative sur la plateforme pédagogique avant lundi soir. Les consignes sont disponibles dans l'espace du module.",
+    "true_category": "important_professional",
+    "predicted_category": "notification",
+    "decision_scores": {
+      "important_professional": -0.52214,
+      "notification": -0.50144,
+      "personal": -0.725501,
+      "promotional": -0.726541,
+      "spam": -0.529401
+    },
+    "template_family": "professor_assignment",
+    "template_group": "professor_assignment"
+  },
+  {
+    "index": 66,
+    "language": "ar",
+    "content": "الموضوع: صيانة تقنية مبرمجة\nستتم صيانة منصتنا يوم الأحد بين الساعة الثانية والثالثة صباحا. قد تكون بعض الخدمات غير متاحة مؤقتا.\n\nأرسل إليكم هذه التفاصيل حتى تكون المعلومات المتبادلة واضحة ومحفوظة. وإذا احتاج أي عنصر إلى توضيح، يمكنكم الرجوع إلى هذه الرسالة.",
+    "true_category": "notification",
+    "predicted_category": "important_professional",
+    "decision_scores": {
+      "important_professional": -0.408392,
+      "notification": -0.683662,
+      "personal": -0.739931,
+      "promotional": -0.576432,
+      "spam": -0.586736
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 67,
+    "language": "fr",
+    "content": "Objet : Intervention technique programmée\nUne opération de maintenance est prévue sur notre plateforme dimanche entre 2 h et 3 h. Certains services pourraient être temporairement indisponibles.\n\nJe vous transmets ces éléments afin de conserver une trace claire des informations échangées. Si un point nécessite une précision, vous pourrez vous référer à ce message.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.661155,
+      "notification": -0.649987,
+      "personal": -0.756132,
+      "promotional": -0.296568,
+      "spam": -0.636488
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 79,
+    "language": "en",
+    "content": "Subject: Scheduled maintenance\nMaintenance is scheduled on our platform on Sunday between 2 AM and 3 AM. Some services may be temporarily unavailable.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.763356,
+      "notification": -0.676844,
+      "personal": -0.482699,
+      "promotional": -0.419274,
+      "spam": -0.644341
+    },
+    "template_family": "service_maintenance",
+    "template_group": "service_maintenance"
+  },
+  {
+    "index": 80,
+    "language": "fr",
+    "content": "Objet : Travail à remettre\nBonjour, pour le prochain cours, vous devez déposer votre analyse comparative sur la plateforme pédagogique avant lundi soir. Les consignes sont disponibles dans l'espace du module.\n\nJe vous transmets ces éléments afin de conserver une trace claire des informations échangées. Si un point nécessite une précision, vous pourrez vous référer à ce message.",
+    "true_category": "important_professional",
+    "predicted_category": "notification",
+    "decision_scores": {
+      "important_professional": -0.557707,
+      "notification": -0.528188,
+      "personal": -0.672557,
+      "promotional": -0.691328,
+      "spam": -0.56015
+    },
+    "template_family": "professor_assignment",
+    "template_group": "professor_assignment"
+  },
+  {
+    "index": 87,
+    "language": "en",
+    "content": "Subject: Delivery attempt\nOur carrier attempted to deliver your parcel today but was unsuccessful. Another attempt will be scheduled shortly.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.78668,
+      "notification": -0.509529,
+      "personal": -0.76561,
+      "promotional": -0.555129,
+      "spam": -0.375106
+    },
+    "template_family": "delivery_attempt",
+    "template_group": "delivery_attempt"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "index": 31,
+    "language": "en",
+    "content": "Sign-in verification — To complete your sign-in, enter the temporary code 482913 on the page you just opened. The code expires in five minutes and must not be shared with anyone.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.605496,
+      "notification": -0.595767,
+      "personal": -0.820903,
+      "promotional": -0.666068,
+      "spam": -0.318293
+    },
+    "template_family": "verification_code",
+    "template_group": "verification_code"
+  },
+  {
+    "index": 33,
+    "language": "fr",
+    "content": "Validation de connexion — Pour terminer la connexion à votre espace personnel, saisissez le code temporaire 482913 sur la page que vous venez d'ouvrir. Ce code expire dans cinq minutes et ne doit être communiqué à personne.",
+    "true_category": "notification",
+    "predicted_category": "spam",
+    "decision_scores": {
+      "important_professional": -0.770617,
+      "notification": -0.404847,
+      "personal": -0.852415,
+      "promotional": -0.843052,
+      "spam": -0.137479
+    },
+    "template_family": "verification_code",
+    "template_group": "verification_code"
+  },
+  {
+    "index": 82,
+    "language": "ar",
+    "content": "ضاعفوا استثماراتكم خلال أيام قليلة من خلال فرصتنا في العملات الرقمية. الأرباح مضمونة دون مخاطر: حولوا أموالكم اليوم لحجز مكانكم.",
+    "true_category": "spam",
+    "predicted_category": "notification",
+    "decision_scores": {
+      "important_professional": -0.968852,
+      "notification": -0.337707,
+      "personal": -0.570214,
+      "promotional": -0.720293,
+      "spam": -0.407255
+    },
+    "template_family": "fake_crypto_investment",
+    "template_group": "fake_crypto_investment"
+  }
+]

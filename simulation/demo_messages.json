@@ -1,0 +1,8 @@
+[
+ {"platform":"gmail","sender":"Direction Projet","subject":"Rapport à finaliser","content":"Bonjour, le rapport du projet Atlas est attendu demain à 12h. Merci de confirmer la réception et de préparer les indicateurs.","received_at":"2026-12-01T09:00:00Z","thread_id":"work-001"},
+ {"platform":"whatsapp","sender":"Sara","content":"Coucou ! Comment ça va ? On prend un café ce week-end ?","received_at":"2026-12-01T10:30:00Z","thread_id":"personal-001"},
+ {"platform":"telegram","sender":"Shop Promo","content":"Profitez de notre promotion : 30% de réduction sur toute la collection. Offre spéciale !","received_at":"2026-12-01T11:00:00Z","thread_id":"promo-001"},
+ {"platform":"gmail","sender":"Service Livraison","subject":"Mise à jour commande","content":"Notification : votre commande a été mise à jour et sera livrée demain.","received_at":"2026-12-01T12:00:00Z","thread_id":"notify-001"},
+ {"platform":"whatsapp","sender":"Unknown","content":"Félicitations ! Cliquez ici pour gagner un cadeau immédiatement.","received_at":"2026-12-01T13:00:00Z","thread_id":"spam-001"},
+ {"platform":"telegram","sender":"Équipe","content":"اجتماع مهم اليوم، يرجى إرسال التقرير قبل الساعة الخامسة. شكرا","received_at":"2026-12-01T14:00:00Z","thread_id":"arabic-001"}
+]

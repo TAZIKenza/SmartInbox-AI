@@ -1,0 +1,41 @@
+{
+  "model": "ai\\models\\classifier_v16.joblib",
+  "dataset": "simulation/synthetic_messages_v16_global.json",
+  "algorithm": "TF-IDF + LinearSVC",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "split_strategy": "stratified_global_group_by_template_family",
+  "train_examples": 360,
+  "test_examples": 90,
+  "train_base_groups": 120,
+  "test_base_groups": 30,
+  "base_group_overlap": 0,
+  "train_families": 120,
+  "test_families": 30,
+  "family_overlap": 0,
+  "test_distribution": {
+    "fr": {
+      "important_professional": 6,
+      "personal": 6,
+      "promotional": 6,
+      "notification": 6,
+      "spam": 6
+    },
+    "en": {
+      "important_professional": 6,
+      "personal": 6,
+      "promotional": 6,
+      "notification": 6,
+      "spam": 6
+    },
+    "ar": {
+      "important_professional": 6,
+      "personal": 6,
+      "promotional": 6,
+      "notification": 6,
+      "spam": 6
+    }
+  },
+  "data_type": "synthetic",
+  "warning": "Résultats non représentatifs des e-mails réels. Évaluation sur des familles synthétiques séparées."
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "index": 4,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 7,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 46,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 50,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 74,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 78,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 115,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 135,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 139,
+    "language": "fr",
+    "content": "Votre expédition vient de quitter notre centre logistique.",
+    "true_category": "notification",
+    "predicted_category": "promotional",
+    "decision_scores": {
+      "important_professional": -0.837474,
+      "notification": -0.170757,
+      "personal": -1.099379,
+      "promotional": -0.145886,
+      "spam": -0.758849
+    },
+    "template_family": "fr_notification_scenario_03_variant_01",
+    "template_group": "fr_notification_scenario_03"
+  },
+  {
+    "index": 148,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 153,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 165,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 170,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  },
+  {
+    "index": 179,
+    "language": "ar",
+    "content": "غادرت شحنتكم مركز التوزيع.",
+    "true_category": "notification",
+    "predicted_category": "personal",
+    "decision_scores": {
+      "important_professional": -0.593741,
+      "notification": -0.612447,
+      "personal": -0.520472,
+      "promotional": -0.617618,
+      "spam": -0.623445
+    },
+    "template_family": "ar_notification_scenario_03_variant_00",
+    "template_group": "ar_notification_scenario_03"
+  }
+]
