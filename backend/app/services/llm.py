@@ -285,8 +285,10 @@ async def structured_extract(
         "Si le message est en français, écris les descriptions "
         "en français. Ne traduis jamais en anglais.\n"
 
-        "2. Chaque action concrète distincte doit être une tâche "
-        "séparée.\n"
+        "2. Une tache contient UNE SEULE action, avec un seul verbe. "
+        "Si le message demande deux actions, retourne deux objets "
+        "dans la liste tasks. Ne recopie jamais tout le message "
+        "dans une description.\n"
 
         "3. Ne transforme pas une simple information, suggestion "
         "ou publicité en tâche.\n"
