@@ -1,3 +1,4 @@
+import re
 
 import json
 from datetime import datetime, timezone
@@ -350,6 +351,7 @@ async def structured_extract(
 
         kind = kind.strip()[:20] or "task"
 
+        description = faithful_description(description, content)
         # Dates found in the message take priority over the model output.
         if find_date_expressions(content):
             date_expression = find_due_expression(description, content)
@@ -375,3 +377,13 @@ async def summarize(content: str) -> str:
     if len(content.split()) <= 30:
         return content.strip()
     return await generate("Résume ce message en 2 phrases maximum", content)
+
+
+def faithful_description(description: str, content: str) -> str:
+    """Show the original text when the model translated it or made up a number."""
+    arabic = re.compile("[\u0600-\u06ff]")
+    translated = arabic.search(content) and not arabic.search(description)
+    invented = set(re.findall(r"\d+", description)) - set(re.findall(r"\d+", content))
+    if translated or invented:
+        return content.strip()[:300]
+    return description
