@@ -24,7 +24,7 @@ def run_core(message, db):
         settings.classifier_backend
     )
 
-    urgency = predict_urgency(message.content)
+    urgency = predict_urgency(message.content, category)
 
     latest = db.scalar(
         select(Analysis)
