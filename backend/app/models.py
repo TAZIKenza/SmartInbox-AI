@@ -69,3 +69,34 @@ class Reply(Base):
     generated_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     edited_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     message = relationship("Message", back_populates="replies")
+
+
+class ConnectedAccount(Base):
+    __tablename__ = "connected_accounts"
+    __table_args__ = (UniqueConstraint("user_id", "provider", "account_email"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(20))
+    account_email: Mapped[str] = mapped_column(String(320))
+    encrypted_token: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="connected")
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+class ExternalMessage(Base):
+    """Remember which provider emails were imported, even after deletion."""
+    __tablename__ = "external_messages"
+    __table_args__ = (UniqueConstraint("account_id", "external_id"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    account_id: Mapped[str] = mapped_column(ForeignKey("connected_accounts.id", ondelete="CASCADE"), index=True)
+    external_id: Mapped[str] = mapped_column(String(255))
+    message_id: Mapped[str | None] = mapped_column(ForeignKey("messages.id", ondelete="SET NULL"), nullable=True)
+
+class SyncRun(Base):
+    __tablename__ = "sync_runs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    account_id: Mapped[str] = mapped_column(ForeignKey("connected_accounts.id", ondelete="CASCADE"), index=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    status: Mapped[str] = mapped_column(String(20), default="running")
+    imported: Mapped[int] = mapped_column(Integer, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
