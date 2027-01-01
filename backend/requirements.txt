@@ -16,3 +16,4 @@ joblib==1.4.2
 langdetect==1.0.9
 dateparser==1.2.0
 pytest==8.3.4
+cryptography==44.0.1

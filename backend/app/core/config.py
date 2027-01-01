@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     classifier_backend: str = "rules"
     models_dir: str = "ai/models"
     log_level: str = "INFO"
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost/api/connectors/gmail/callback"
+    token_encryption_key: str = ""
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()

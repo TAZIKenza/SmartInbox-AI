@@ -12,10 +12,12 @@ from app.core.config import settings
 from app.services.analysis import run_core, run_enrichment
 from app.services.reply_templates import build_reply
 from app.services.llm import generate
+from app.connectors.gmail import router as gmail_router
 
 logging.basicConfig(level=settings.log_level)
 app = FastAPI(title="SmartInbox AI", version="2.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
 Base.metadata.create_all(bind=engine)
+app.include_router(gmail_router)
 
 def user_dep(request: Request, db: Session = Depends(get_db)):
     return current_user(request, db)
