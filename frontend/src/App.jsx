@@ -216,7 +216,7 @@ function Dashboard() {
         </div>
         <div>
           <b>{simulatedGmail}</b>
-          <span>Gmail simulés</span>
+          <span>Gmail</span>
         </div>
       </div>
 
@@ -270,6 +270,86 @@ function History() {
             {item.category || "-"} {"\u00b7 urgence : "}
             {item.urgency || "-"}
           </small>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Accounts() {
+  const [accounts, setAccounts] = useState([]);
+  const [notice, setNotice] = useState(
+    new URLSearchParams(window.location.search).get("gmail") === "connected"
+      ? "Compte Gmail connect\u00e9."
+      : ""
+  );
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(() => {
+    api("/connectors").then(setAccounts).catch((err) => setNotice(err.message));
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const act = async (request, message) => {
+    setBusy(true);
+    try {
+      const result = await request();
+      setNotice(message(result));
+    } catch (err) {
+      setNotice(err.message);
+    }
+    setBusy(false);
+    load();
+  };
+
+  return (
+    <>
+      <h1>Comptes</h1>
+      {notice && <p>{notice}</p>}
+      <p>
+        <a href="/api/connectors/gmail/start">Connecter un compte Gmail</a>
+        {" (lecture seule)"}
+      </p>
+      {accounts.map((account) => (
+        <div className="panel" key={account.id}>
+          <p>
+            <strong>Gmail</strong> {"\u00b7 "}
+            {account.email}
+          </p>
+          <small>
+            {account.status === "connected" ? "Connect\u00e9" : "\u00c0 reconnecter"}
+            {account.last_synced_at
+              ? ` \u00b7 derni\u00e8re synchronisation : ${new Date(account.last_synced_at).toLocaleString("fr-FR")}`
+              : ""}
+          </small>
+          <p>
+            <button
+              disabled={busy}
+              onClick={() =>
+                act(
+                  () => api(`/connectors/${account.id}/sync`, { method: "POST" }),
+                  (r) => `${r.imported} nouveau(x) e-mail(s). L'analyse continue en arri\u00e8re-plan.`
+                )
+              }
+            >
+              {busy ? "Patientez..." : "Synchroniser"}
+            </button>{" "}
+            <button
+              disabled={busy}
+              onClick={() =>
+                window.confirm("D\u00e9connecter ce compte ?") &&
+                act(
+                  () => api(`/connectors/${account.id}`, { method: "DELETE" }),
+                  () => "Compte d\u00e9connect\u00e9."
+                )
+              }
+            >
+              {"D\u00e9connecter"}
+            </button>
+          </p>
         </div>
       ))}
     </>
@@ -758,6 +838,9 @@ export default function App() {
           <NavLink to="/history">
             Historique
           </NavLink>
+          <NavLink to="/accounts">
+            Comptes
+          </NavLink>
         </nav>
 
         <div className="profile">
@@ -773,6 +856,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/inbox" element={<Inbox />} />
           <Route path="/history" element={<History />} />
+          <Route path="/accounts" element={<Accounts />} />
           <Route path="/message/:id" element={<MessageDetail />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

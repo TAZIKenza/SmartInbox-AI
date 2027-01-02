@@ -11,10 +11,25 @@ from ai.smartinbox_ai.preprocessing import detect_language
 from app.core.config import settings
 from app.services.llm import generate, structured_extract
 from app.services.llm import summarize
-from app.models import Analysis, Task
+from app.models import Analysis, ExternalMessage, Task
 
 
 logger = logging.getLogger(__name__)
+
+
+def adjust_category(category, message, db):
+    """Correct V16 on real emails fetched from the Gmail inbox."""
+    if message.platform != "gmail":
+        return category
+    db.flush()
+    synced = db.scalar(select(ExternalMessage).where(
+        ExternalMessage.message_id == message.id))
+    if not synced:
+        return category
+    if "(classroom)" in message.sender.casefold():
+        return "important_professional"
+    # Gmail already removed spam from the inbox.
+    return "notification" if category == "spam" else category
 
 
 def run_core(message, db):
@@ -24,6 +39,8 @@ def run_core(message, db):
         settings.classifier_backend
     )
 
+    predicted = category
+    category = adjust_category(category, message, db)
     urgency = predict_urgency(message.content, category)
 
     latest = db.scalar(
@@ -43,6 +60,7 @@ def run_core(message, db):
         urgency=urgency,
         models={
             "classifier": settings.classifier_backend,
+            "classifier_prediction": predicted,
             "urgency": "rules"
         }
     )
