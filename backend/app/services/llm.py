@@ -259,10 +259,40 @@ def parse_due_date(
 
 
 
+MONTHS = ["janv", "f\u00e9vr", "mars", "avr", "mai", "juin",
+          "juil", "ao\u00fbt", "sept", "oct", "nov", "d\u00e9c"]
+
+
+def deadline_task(content: str, received_at) -> dict | None:
+    """Read an explicit 'Date limite : 1 janv.' line without using the model."""
+    match = re.search(r"(?im)^\s*date limite\s*:\s*(\d{1,2})(?:er)?\s+([^\W\d_]+)", content)
+    if not match or not received_at:
+        return None
+    word = match.group(2).casefold()
+    month = next((i + 1 for i, name in enumerate(MONTHS) if word.startswith(name)), None)
+    if not month:
+        return None
+    try:
+        due = received_at.replace(month=month, day=int(match.group(1)),
+                                  hour=23, minute=59, second=0, microsecond=0)
+        if (received_at - due).days > 60:
+            due = due.replace(year=due.year + 1)
+    except ValueError:
+        return None
+    lines = [x.strip() for x in content[:match.start()].splitlines() if x.strip()]
+    lines = [x for x in lines[-2:]
+             if not x.casefold().startswith(("\u00e0 remettre", "nouveau"))]
+    title = " - ".join(lines) or "Travail \u00e0 rendre"
+    return {"kind": "task", "description": f"Rendre : {title}"[:300], "due_date": due}
+
+
 async def structured_extract(
     content: str,
     received_at: datetime | None = None,
 ) -> dict:
+    explicit = deadline_task(content, received_at)
+    if explicit:
+        return {"tasks": [explicit]}
     """
     Extrait les tâches et leurs éventuelles échéances.
 

@@ -62,6 +62,11 @@ def clean_text(text: str) -> str:
     """Remove links, which hide the real message."""
     text = re.sub(r"<\s*https?://[^>]*>|https?://\S+", "", text.replace("\r", ""))
     text = re.sub(r"[ \t]+\n", "\n", text)
+    # Footer and menu lines of notification emails are not the message.
+    footer = re.search(r"\n\s*(Google LLC|Ce message vous a \u00e9t\u00e9 envoy\u00e9)", text)
+    if footer and text[:footer.start()].strip():
+        text = text[:footer.start()]
+    text = re.sub(r"(?im)^\s*(Param\u00e8tres de notification|Afficher le devoir|\.)\s*$", "", text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
